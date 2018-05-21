@@ -114,9 +114,12 @@ SimpleDma<8> *SimpleDma0;
 
 ## 書式
 
-`$ScppInitializer`
+`$ScppInitializer[( <char> )]`
 
-引数はありません．
+- `char`: 出力する区切り文字等を文字列で指定します．
+	- 文字列に `:` が含まれる場合，初期化リストの先頭に `:` を出力します．ただし，初期化リストが何もないときは，何も出力されません．
+	- 文字列に `,` が含まれる場合，初期化リストの最後に `,` を出力します．ただし，初期化リストが何もないときは，何も出力されません．
+	- `":,"` のように，両方指定することが可能です．
 
 ## 解説
 
@@ -170,13 +173,17 @@ SC_CTOR( SimpleDma ) :
 
 ## 書式
 
-`$ScppCthread( <clock>, [<reset>, <level>])`
+`$ScppCthread( <clock>, [<reset>, <attr>])`
 
 - `clock`: クロックイベントを指定します
 - `reset`: リセット信号を指定します
-- `level`: リセット信号の極性を指定します
+- `attr`: リセットの属性を，以下の組み合わせで文字列で指定します
+	- `"a"`: `async_reset_signal_is()` を生成します
+	- `"s"`: `reset_signal_is()` を生成します
+	- `"p"`: リセット極性を true に設定します
+	- `"n"`: リセット極性を false に設定します
 
-`reset`, `level` を省略時は，`reset_signal_is()` 記述は生成されません．
+`reset`, `attr` を省略時は，`async_reset_signal_is()`，`reset_signal_is()` 記述は生成されません．
 
 ## 解説
 
@@ -191,7 +198,7 @@ SC_CTOR( SimpleDma ) :
 ## 記述例
 
 ```c++
-// $ScppCthread( clk.pos(), nrst, true )
+// $ScppCthread( clk.pos(), nrst, "an" )
 void SimpleDmaReg::RegWriteThread( void ){
 ```
 
@@ -200,7 +207,7 @@ void SimpleDmaReg::RegWriteThread( void ){
 ```c++
 // $ScppSensitive( "SimpleDmaReg.cpp" ) Begin
 SC_CTHREAD( RegWriteThread, clk.pos() );
-reset_signal_is( nrst, true );
+async_reset_signal_is( nrst, false );
 
 // $ScppEnd
 ```
