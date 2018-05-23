@@ -231,7 +231,7 @@ SystemC モジュールをインスタンスし，自動的に結線します．
 `$ScppInstance( <submodule>, <instance>, <file> [, <regexp> ...])`
 
 - `submodule`: インスタンス化するサブモジュール名を指定します．
-- `instance: インスタンス化するサブモジュールのインスタンス名を指定します．
+- `instance`: インスタンス化するサブモジュールのインスタンス名を指定します．
 - `file`: サブモジュール名が記述されたファイルを指定します．ファイル名に "." を指定すると，`$ScppInstance` が記述されたファイル自身を指定します．
 - `regexp`: ポート⇔信号 結線ルールを指定します．
 
@@ -514,8 +514,6 @@ void ArbiterSelector( void );
 グローバル変数として `sc_trace_file *ScppTraceFile` が定義されていることを前提としています．またこのモジュールがインスタンス化される前に `ScppTraceFile` は `sc_create_vcd_trace_file()` されていなければなりません．
 
 `#ifdef VCD_WAVE` していますので，VCD 出力するためには `VCD_WAVE` が define されている必要があります．
-
-現在，信号の配列には対応していません．
 
 ## 記述例
 
