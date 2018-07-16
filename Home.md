@@ -79,6 +79,6 @@ scpp は **C プリプロセッサ** (cpp) を内蔵しており，scpp は C++ 
 
 ## 既知の課題
 
-既知の課題については [こちら](https://bitbucket.org/yoshinrt/scpp/issues?status=new&status=open) を参照してください．
+既知の課題については [こちら](https://github.com/yoshinrt/scpp/issues) を参照してください．
 
 まともな C++ パーザは実装してませんので，ちょっと凝った記述をするだけでまともに動作しません．
