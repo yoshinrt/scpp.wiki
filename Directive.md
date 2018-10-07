@@ -41,16 +41,16 @@
 
 ```c++
 // $ScppAutoMember Begin
-sc_signal<sc_uint<32>> SrcAddr;
-sc_signal<sc_uint<32>> DstAddr;
-sc_signal<sc_uint<32>> XferCnt;
+sc_signal<sc_uint<32> > SrcAddr;
+sc_signal<sc_uint<32> > DstAddr;
+sc_signal<sc_uint<32> > XferCnt;
 sc_signal<bool> Run;
 sc_signal<bool> Done;
 sc_signal<bool> NceCh[CH_NUM];
-sc_signal<sc_uint<32>> RegRDataCh[CH_NUM];
-sc_signal<sc_uint<32>> SrcAddrCh[CH_NUM];
-sc_signal<sc_uint<32>> DstAddrCh[CH_NUM];
-sc_signal<sc_uint<32>> XferCntCh[CH_NUM];
+sc_signal<sc_uint<32> > RegRDataCh[CH_NUM];
+sc_signal<sc_uint<32> > SrcAddrCh[CH_NUM];
+sc_signal<sc_uint<32> > DstAddrCh[CH_NUM];
+sc_signal<sc_uint<32> > XferCntCh[CH_NUM];
 sc_signal<bool> RunCh[CH_NUM];
 sc_signal<bool> DoneCh[CH_NUM];
 SimpleDmaCore *u_SimpleDmaCore;
@@ -95,16 +95,16 @@ void RDataSelector( void );
 ```c++
 // $ScppAutoMemberSim Begin
 sc_signal<bool> nrst;
-sc_signal<sc_uint<32>> RegAddr;
-sc_signal<sc_uint<32>> RegWData;
+sc_signal<sc_uint<32> > RegAddr;
+sc_signal<sc_uint<32> > RegWData;
 sc_signal<bool> RegNce;
 sc_signal<bool> RegWrite;
-sc_signal<sc_uint<32>> RegRData;
-sc_signal<sc_uint<32>> SramAddr;
-sc_signal<sc_uint<32>> SramWData;
+sc_signal<sc_uint<32> > RegRData;
+sc_signal<sc_uint<32> > SramAddr;
+sc_signal<sc_uint<32> > SramWData;
 sc_signal<bool> SramNce;
 sc_signal<bool> SramWrite;
-sc_signal<sc_uint<32>> SramRData;
+sc_signal<sc_uint<32> > SramRData;
 SimpleDma<8> *SimpleDma0;
 // $ScppEnd
 ```
