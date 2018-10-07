@@ -77,7 +77,10 @@ void RDataSelector( void );
 
 [$ScppAutoMember](#scppautomember) と下記を除き同一の機能です．詳細については [$ScppAutoMember](#scppautomember) を参照してください．
 
-[$ScppAutoMember](#scppautomember) との違いは，`sc_in / sc_out / sc_inout` の代わりに `sc_signal` が生成されることです．
+[$ScppAutoMember](#scppautomember) との違いは，以下のとおりです．
+
+- `sc_in / sc_out / sc_inout` の代わりに `sc_signal` が生成されます．
+- `sc_fifo_in / sc_fifo_out / sc_fifo_inout` の代わりに `sc_fifo` が生成されます．
 
 `$ScppAutoMemberSim` はテストベンチ記述において，DUT のポートと接続するための `sc_signal` 記述を自動的に生成することを意図しています．
 
@@ -238,6 +241,8 @@ SystemC モジュールをインスタンスし，自動的に結線します．
 ## 解説
 
 SystemC モジュールをインスタンスし，自動的に結線します．また必要な信号を自動生成します．
+
+現在のところ，自動接続可能なポートは `sc_(in|out|inout)` `sc_(in|out|inout)_clk` `sc_fifo_(in|out|inout)` に限られます．
 
 ### サブモジュールポート→信号名 への変換
 
