@@ -138,16 +138,16 @@ SystemC で信号をダンプ (`sc_trace()`) し，ダンプファイルで信�
 
 ```c++
 SC_CTOR( SimpleDma ) :
-	// $ScppInitializer
+	// $ScppInitializer( ":" )
 {
 ```
 
 出力結果
 
 ```c++
-SC_CTOR( SimpleDma ) :
+SC_CTOR( SimpleDma )
 	// $ScppInitializer Begin
-	clk( "clk" ),
+	: clk( "clk" ),
 	nrst( "nrst" ),
 	RegAddr( "RegAddr" ),
 	RegWData( "RegWData" ),
