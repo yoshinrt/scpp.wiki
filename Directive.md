@@ -2,6 +2,7 @@
 - [$ScppAutoMember](#scppautomember)
 - [$ScppAutoMemberSim](#scppautomembersim)
 - [$ScppCthread](#scppcthread)
+- [$ScppFunction](#scppfunction)
 - [$ScppInitializer](#scppinitializer)
 - [$ScppInstance](#scppinstance)
 - [$ScppMethod](#scppmethod)
@@ -26,7 +27,8 @@
 [$ScppInstance](#scppinstance) で自動生成された信号 及び `SC_MODULE` へのポインタ変数，
 [$ScppMethod](#scppmethod)，
 [$ScppThread](#scppthread)，
-[$ScppCthread](#scppthread)
+[$ScppCthread](#scppthread)，
+[$ScppFunction](#scppfunction)
  が記述されたメンバ関数のプロトタイプ宣言を出力します．
 
 詳細はそれぞれの解説を参照してください．
@@ -220,6 +222,53 @@ async_reset_signal_is( nrst, false );
 ```c++
 // $ScppAutoMember Begin
 void RegWriteThread( void );
+// $ScppEnd
+```
+
+------------------------------------------------------------------------------
+# $ScppFunction
+## 概要
+
+メンバ関数のプロトタイプ宣言をヘッダファイルに生成します．
+
+## 書式
+
+`$ScppFunction`
+
+引数はありません．
+
+## 解説
+
+`$ScppFunction` を関数本体の直前に記述することで，`$ScppAutoMember` の位置に，その関数のプロトタイプ宣言記述を生成します．
+
+このディレクティブは直接 SystemC とは関係ありませんが，[$ScppMethod](#scppmethod) や [$ScppCthread](#scppthread) 等と同じような感覚で，ヘッダファイルにプロトタイプ宣言記述を生成することができます．
+
+## 記述例
+
+```c++
+// $ScppFunction
+sc_uint<32> Decoder::GaloaLog( sc_uint<32> idx ){
+    ...
+}
+
+// $ScppFunction
+void Decoder::Compute(
+    sc_uint<32>     *DataBuf,
+    sc_uint<32>&    DataSize
+){
+    ...
+}
+```
+
+出力結果 (`$ScppAutoMember`)
+
+```c++
+// $ScppAutoMember Begin
+sc_uint<32> GaloaLog( sc_uint<32> idx );
+void Compute(
+    sc_uint<32>     *DataBuf,
+    sc_uint<32>&    DataSize
+);
 // $ScppEnd
 ```
 
