@@ -140,7 +140,7 @@ SystemC で信号をダンプ (`sc_trace()`) し，ダンプファイルで信�
 
 ```c++
 SC_CTOR( SimpleDma ) :
-	// $ScppInitializer( ":" )
+    // $ScppInitializer( ":" )
 {
 ```
 
@@ -148,25 +148,25 @@ SC_CTOR( SimpleDma ) :
 
 ```c++
 SC_CTOR( SimpleDma )
-	// $ScppInitializer Begin
-	: clk( "clk" ),
-	nrst( "nrst" ),
-	RegAddr( "RegAddr" ),
-	RegWData( "RegWData" ),
-	RegNce( "RegNce" ),
-	RegWrite( "RegWrite" ),
-	RegRData( "RegRData" ),
-	SramAddr( "SramAddr" ),
-	SramWData( "SramWData" ),
-	SramNce( "SramNce" ),
-	SramWrite( "SramWrite" ),
-	SramRData( "SramRData" ),
-	SrcAddr( "SrcAddr" ),
-	DstAddr( "DstAddr" ),
-	XferCnt( "XferCnt" ),
-	Run( "Run" ),
-	Done( "Done" )
-	// $ScppEnd
+    // $ScppInitializer Begin
+    : clk( "clk" ),
+    nrst( "nrst" ),
+    RegAddr( "RegAddr" ),
+    RegWData( "RegWData" ),
+    RegNce( "RegNce" ),
+    RegWrite( "RegWrite" ),
+    RegRData( "RegRData" ),
+    SramAddr( "SramAddr" ),
+    SramWData( "SramWData" ),
+    SramNce( "SramNce" ),
+    SramWrite( "SramWrite" ),
+    SramRData( "SramRData" ),
+    SrcAddr( "SrcAddr" ),
+    DstAddr( "DstAddr" ),
+    XferCnt( "XferCnt" ),
+    Run( "Run" ),
+    Done( "Done" )
+    // $ScppEnd
 {
 ```
 
@@ -348,11 +348,11 @@ SystemC モジュールをインスタンスし，自動的に結線します．
 
 ```c++
 /* $ScppInstance(
-	SimpleDmaReg, u_SimpleDmaReg[ CH_NUM ], "SimpleDmaReg.h",
-	"/clk|nrst//",
-	"/(Addr|WData|Write)/Reg$1/",
-	"/(RData)/Reg$1Ch[]/W",
-	"//$1Ch[]/W",
+    SimpleDmaReg, u_SimpleDmaReg[ CH_NUM ], "SimpleDmaReg.h",
+    "/clk|nrst//",
+    "/(Addr|WData|Write)/Reg$1/",
+    "/(RData)/Reg$1Ch[]/W",
+    "//$1Ch[]/W",
 ) */
 ```
 
@@ -360,26 +360,26 @@ SystemC モジュールをインスタンスし，自動的に結線します．
 
 ```c++
 /* $ScppInstance(
-	SimpleDmaReg, u_SimpleDmaReg[ CH_NUM ], "SimpleDmaReg.h",
-	"/clk|nrst//",
-	"/(Addr|WData|Write)/Reg$1/",
-	"/(RData)/Reg$1Ch[]/W",
-	"//$1Ch[]/W",
+    SimpleDmaReg, u_SimpleDmaReg[ CH_NUM ], "SimpleDmaReg.h",
+    "/clk|nrst//",
+    "/(Addr|WData|Write)/Reg$1/",
+    "/(RData)/Reg$1Ch[]/W",
+    "//$1Ch[]/W",
 ) Begin */
 for( int _i_0 = 0; _i_0 < CH_NUM; ++_i_0 ){
-	u_SimpleDmaReg[_i_0] = new SimpleDmaReg(( std::string( "u_SimpleDmaReg(" ) + std::to_string(_i_0) + ")" ).c_str());
-	u_SimpleDmaReg[_i_0]->clk( clk );
-	u_SimpleDmaReg[_i_0]->nrst( nrst );
-	u_SimpleDmaReg[_i_0]->Addr( RegAddr );
-	u_SimpleDmaReg[_i_0]->WData( RegWData );
-	u_SimpleDmaReg[_i_0]->Nce( NceCh[_i_0] );
-	u_SimpleDmaReg[_i_0]->Write( RegWrite );
-	u_SimpleDmaReg[_i_0]->RData( RegRDataCh[_i_0] );
-	u_SimpleDmaReg[_i_0]->SrcAddr( SrcAddrCh[_i_0] );
-	u_SimpleDmaReg[_i_0]->DstAddr( DstAddrCh[_i_0] );
-	u_SimpleDmaReg[_i_0]->XferCnt( XferCntCh[_i_0] );
-	u_SimpleDmaReg[_i_0]->Run( RunCh[_i_0] );
-	u_SimpleDmaReg[_i_0]->Done( DoneCh[_i_0] );
+    u_SimpleDmaReg[_i_0] = new SimpleDmaReg(( std::string( "u_SimpleDmaReg(" ) + std::to_string(_i_0) + ")" ).c_str());
+    u_SimpleDmaReg[_i_0]->clk( clk );
+    u_SimpleDmaReg[_i_0]->nrst( nrst );
+    u_SimpleDmaReg[_i_0]->Addr( RegAddr );
+    u_SimpleDmaReg[_i_0]->WData( RegWData );
+    u_SimpleDmaReg[_i_0]->Nce( NceCh[_i_0] );
+    u_SimpleDmaReg[_i_0]->Write( RegWrite );
+    u_SimpleDmaReg[_i_0]->RData( RegRDataCh[_i_0] );
+    u_SimpleDmaReg[_i_0]->SrcAddr( SrcAddrCh[_i_0] );
+    u_SimpleDmaReg[_i_0]->DstAddr( DstAddrCh[_i_0] );
+    u_SimpleDmaReg[_i_0]->XferCnt( XferCntCh[_i_0] );
+    u_SimpleDmaReg[_i_0]->Run( RunCh[_i_0] );
+    u_SimpleDmaReg[_i_0]->Done( DoneCh[_i_0] );
 }
 // $ScppEnd
 ```
@@ -402,7 +402,7 @@ SimpleDmaReg *u_SimpleDmaReg[CH_NUM];
 
 `$ScppMethod[( code )]`
 
-- `code`: C++ コードを記述します
+- `code`: センシティビティリストを表現する C++ コードを記述します
 
 ## 解説
 
@@ -421,11 +421,11 @@ SimpleDmaReg *u_SimpleDmaReg[CH_NUM];
 ```c++
 // $ScppMethod
 void SimpleDma::AddrDecorder( void ){
-	// (...省略...)
+    // (...省略...)
 
 /* $ScppMethod(
 for( int i = 0; i < CH_NUM; ++i ){
-	sensitive << DstAddrCh[i] << RunCh[i] << SrcAddrCh[i] << XferCntCh[i];
+    sensitive << DstAddrCh[i] << RunCh[i] << SrcAddrCh[i] << XferCntCh[i];
 }
 sensitive << Done;
 )*/
@@ -441,7 +441,7 @@ sensitive << RegAddr << RegNce;
 
 SC_METHOD( ArbiterSelector );
 for( int i = 0; i < CH_NUM; ++i ){
-	sensitive << DstAddrCh[i] << RunCh[i] << SrcAddrCh[i] << XferCntCh[i];
+    sensitive << DstAddrCh[i] << RunCh[i] << SrcAddrCh[i] << XferCntCh[i];
 }
 sensitive << Done;
 
@@ -492,7 +492,7 @@ sensitive << RegAddr << RegNce;
 
 SC_METHOD( ArbiterSelector );
 for( int i = 0; i < CH_NUM; ++i ){
-	sensitive << DstAddrCh[i] << RunCh[i] << SrcAddrCh[i] << XferCntCh[i];
+    sensitive << DstAddrCh[i] << RunCh[i] << SrcAddrCh[i] << XferCntCh[i];
 }
 sensitive << Done;
 
@@ -512,7 +512,7 @@ for( int i = 0; i < CH_NUM; ++i ) sensitive << RegRDataCh[i];
 
 `$ScppThread( code )`
 
-- `code`: C++ コードを記述します
+- `code`: センシティビティリストを表現する C++ コードを記述します
 
 ## 解説
 
@@ -601,13 +601,13 @@ sc_trace_file *ScppTraceFile;
 endif
 
 int sc_main( int argc, char **argv ){
-	
+    
 ifdef VCD_WAVE
-	ScppTraceFile = sc_create_vcd_trace_file( "simple_dma" );
-	ScppTraceFile->set_time_unit( 1.0, SC_NS );
+    ScppTraceFile = sc_create_vcd_trace_file( "simple_dma" );
+    ScppTraceFile->set_time_unit( 1.0, SC_NS );
 endif
 
-	SimpleDma *u_SimpleDma = new SimpleDma( "u_SimpleDma" );
+    SimpleDma *u_SimpleDma = new SimpleDma( "u_SimpleDma" );
 ```
 
 個々のモジュールの記述
@@ -618,10 +618,10 @@ extern sc_trace_file *ScppTraceFile;
 endif
 
 SC_MODULE( SimpleDma ){
-	// ... (省略)...
-	/* $ScppSigTrace(
-		"/DataBuf/N"
-	) */
+    // ... (省略)...
+    /* $ScppSigTrace(
+        "/DataBuf/N"
+    ) */
 ```
 
 出力結果
